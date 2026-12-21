@@ -9,8 +9,6 @@ import { User } from './user.entity';
   imports: [TypeOrmModule.forFeature([User])],
   controllers: [UsersController],
   providers: [UsersService],
-  // ⬇️ IMPRESCINDIBLE: sin esto, AuthModule no podrá inyectar UsersService
-  //    en la página 7 y Nest fallará al arrancar.
   exports: [UsersService],
 })
 export class UsersModule {}

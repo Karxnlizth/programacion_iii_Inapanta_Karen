@@ -7,13 +7,13 @@ import {
 @Entity('users')
 export class User {
   @PrimaryGeneratedColumn('uuid')
-  id: string | undefined;
+  id!: string;
 
   @Column({ unique: true, length: 50 })
-  username: string | undefined;
+  username!: string;
 
   @Column({ unique: true, length: 150 })
-  email: string | undefined;
+  email!: string;
 
   /**
    * select: false hace que TypeORM NO traiga esta columna en los find()
@@ -23,13 +23,13 @@ export class User {
    * addSelect('user.password') — lo hacemos en la página 7.
    */
   @Column({ select: false })
-  password: string | undefined;
+  password!: string;
 
   @Column({ default: 'user' })
-  role: string | undefined;
+  role!: string;
 
   @Column({ default: true })
-  isActive: boolean | undefined;
+  isActive!: boolean;
 
   /**
    * Nombre del archivo de la foto de perfil. Se llena en la página 11.
@@ -38,11 +38,11 @@ export class User {
    * de abajo: sin él la aplicación compila pero no arranca.
    */
   @Column({ type: 'varchar', length: 255, nullable: true })
-  profile: string | null | undefined;
+  profile!: string | null;
 
   @CreateDateColumn({ name: 'created_at' })
-  createdAt: Date | undefined;
+  createdAt!: Date;
 
   @UpdateDateColumn({ name: 'updated_at' })
-  updatedAt: Date | undefined;
+  updatedAt!: Date;
 }

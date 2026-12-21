@@ -1,4 +1,3 @@
-// src/vehiculos/vehiculo.interface.ts
 export interface Vehiculo {
   id: string;
   placa: string;

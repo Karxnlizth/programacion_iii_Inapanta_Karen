@@ -1,18 +1,17 @@
 {
   "info": {
-    "_postman_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
-    "name": "API Vehículos - Pruebas NestJS",
-    "description": "Colección de pruebas para los endpoints de /vehiculos (CRUD, validaciones, filtros y errores HTTP).",
+    "_postman_id": "a1b2c3d4-e5f6-4789-a012-3456789abcde",
+    "name": "Vehiculos API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
-      "key": "baseUrl",
+      "key": "url_api",
       "value": "http://localhost:3000",
       "type": "string"
     },
     {
-      "key": "vehiculoId",
+      "key": "id_vehiculo",
       "value": "PEGA-AQUI-UN-ID",
       "type": "string"
     }
@@ -24,16 +23,11 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/vehiculos",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos"
-          ]
+          "raw": "{{url_api}}/vehiculos",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos"]
         }
-      },
-      "response": []
+      }
     },
     {
       "name": "2. Crear uno nuevo",
@@ -47,7 +41,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"placa\": \"IBA-4455\",\n  \"marca\": \"Mazda\",\n  \"modelo\": \"CX-5\",\n  \"anio\": 2023,\n  \"color\": \"Azul\",\n  \"precio\": 32500.5\n}",
+          "raw": "{\n  \"placa\": \"IBA-4455\",\n  \"marca\": \"Mazda\",\n  \"modelo\": \"CX-5\",\n  \"anio\": 2023,\n  \"color\": \"Azul\",\n  \"precio\": 32500.50\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -55,19 +49,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/vehiculos",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos"
-          ]
+          "raw": "{{url_api}}/vehiculos",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos"]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "3. Placa repetida — debe responder 409 Conflict",
+      "name": "3. Placa repetida (409 Conflict)",
       "request": {
         "method": "POST",
         "header": [
@@ -86,19 +75,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/vehiculos",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos"
-          ]
+          "raw": "{{url_api}}/vehiculos",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos"]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "4. Placa con formato inválido — 400 con el mensaje del @Matches",
+      "name": "4. Placa con formato inválido (400)",
       "request": {
         "method": "POST",
         "header": [
@@ -117,19 +101,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/vehiculos",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos"
-          ]
+          "raw": "{{url_api}}/vehiculos",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos"]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "5. Campo que nadie declaró — 400 por forbidNonWhitelisted",
+      "name": "5. Campo no declarado (400 forbidNonWhitelisted)",
       "request": {
         "method": "POST",
         "header": [
@@ -148,19 +127,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/vehiculos",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos"
-          ]
+          "raw": "{{url_api}}/vehiculos",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos"]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "6. Varios errores a la vez — el 400 los lista TODOS",
+      "name": "6. Varios errores a la vez (400)",
       "request": {
         "method": "POST",
         "header": [
@@ -179,16 +153,11 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/vehiculos",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos"
-          ]
+          "raw": "{{url_api}}/vehiculos",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos"]
         }
-      },
-      "response": []
+      }
     },
     {
       "name": "7. Filtrar por marca",
@@ -196,13 +165,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/vehiculos?marca=Toyota",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos"
-          ],
+          "raw": "{{url_api}}/vehiculos?marca=Toyota",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos"],
           "query": [
             {
               "key": "marca",
@@ -210,22 +175,17 @@
             }
           ]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "8. Rango de años + solo disponibles, ordenado por precio descendente",
+      "name": "8. Rango de años + disponibles + ordenar",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/vehiculos?anioMin=2019&anioMax=2023&disponible=true&ordenarPor=precio&orden=DESC",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos"
-          ],
+          "raw": "{{url_api}}/vehiculos?anioMin=2019&anioMax=2023&disponible=true&ordenarPor=precio&orden=DESC",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos"],
           "query": [
             {
               "key": "anioMin",
@@ -249,8 +209,7 @@
             }
           ]
         }
-      },
-      "response": []
+      }
     },
     {
       "name": "9. Búsqueda libre",
@@ -258,13 +217,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/vehiculos?buscar=sport",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos"
-          ],
+          "raw": "{{url_api}}/vehiculos?buscar=sport",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos"],
           "query": [
             {
               "key": "buscar",
@@ -272,22 +227,17 @@
             }
           ]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "10. ordenarPor inválido — 400 por el @IsIn",
+      "name": "10. ordenarPor inválido (400)",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/vehiculos?ordenarPor=color",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos"
-          ],
+          "raw": "{{url_api}}/vehiculos?ordenarPor=color",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos"],
           "query": [
             {
               "key": "ordenarPor",
@@ -295,8 +245,7 @@
             }
           ]
         }
-      },
-      "response": []
+      }
     },
     {
       "name": "11. Resumen agregado",
@@ -304,17 +253,11 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/vehiculos/resumen",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos",
-            "resumen"
-          ]
+          "raw": "{{url_api}}/vehiculos/resumen",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos", "resumen"]
         }
-      },
-      "response": []
+      }
     },
     {
       "name": "12. Buscar por placa",
@@ -322,21 +265,14 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/vehiculos/placa/pba1234",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos",
-            "placa",
-            "pba1234"
-          ]
+          "raw": "{{url_api}}/vehiculos/placa/pba1234",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos", "placa", "pba1234"]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "13. PATCH: bajar el precio y marcarlo como no disponible",
+      "name": "13. PATCH actualizar precio y disponibilidad",
       "request": {
         "method": "PATCH",
         "header": [
@@ -345,7 +281,6 @@
             "value": "application/json"
           }
         ],
-        "description": "Reemplaza la variable {{vehiculoId}} por un ID real tomado del paso 1.",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"precio\": 17900,\n  \"disponible\": false\n}",
@@ -356,20 +291,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/vehiculos/{{vehiculoId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos",
-            "{{vehiculoId}}"
-          ]
+          "raw": "{{url_api}}/vehiculos/{{id_vehiculo}}",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos", "{{id_vehiculo}}"]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "14. PUT con el objeto completo",
+      "name": "14. PUT con objeto completo",
       "request": {
         "method": "PUT",
         "header": [
@@ -388,20 +317,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/vehiculos/{{vehiculoId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos",
-            "{{vehiculoId}}"
-          ]
+          "raw": "{{url_api}}/vehiculos/{{id_vehiculo}}",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos", "{{id_vehiculo}}"]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "15. PUT incompleto — 400: PUT exige todos los campos",
+      "name": "15. PUT incompleto (400)",
       "request": {
         "method": "PUT",
         "header": [
@@ -420,71 +343,47 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/vehiculos/{{vehiculoId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos",
-            "{{vehiculoId}}"
-          ]
+          "raw": "{{url_api}}/vehiculos/{{id_vehiculo}}",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos", "{{id_vehiculo}}"]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "16. id que no es UUID — 400 de ParseUUIDPipe",
+      "name": "16. ID que no es UUID (400)",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/vehiculos/abc",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos",
-            "abc"
-          ]
+          "raw": "{{url_api}}/vehiculos/abc",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos", "abc"]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "17. UUID válido pero inexistente — 404",
+      "name": "17. UUID válido inexistente (404)",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/vehiculos/00000000-0000-4000-8000-000000000000",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos",
-            "00000000-0000-4000-8000-000000000000"
-          ]
+          "raw": "{{url_api}}/vehiculos/00000000-0000-4000-8000-000000000000",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos", "00000000-0000-4000-8000-000000000000"]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "18. Eliminar — 204 sin cuerpo",
+      "name": "18. Eliminar (204 sin cuerpo)",
       "request": {
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/vehiculos/{{vehiculoId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "vehiculos",
-            "{{vehiculoId}}"
-          ]
+          "raw": "{{url_api}}/vehiculos/{{id_vehiculo}}",
+          "host": ["{{url_api}}"],
+          "path": ["vehiculos", "{{id_vehiculo}}"]
         }
-      },
-      "response": []
+      }
     }
   ]
 }
