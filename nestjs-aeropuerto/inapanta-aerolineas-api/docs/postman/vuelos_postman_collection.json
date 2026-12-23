@@ -1,0 +1,304 @@
+{
+  "info": {
+    "_postman_id": "e5f6a7b8-c9d0-1234-e567-89abcdef0123",
+    "name": "Vuelos API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "id_vuelo",
+      "value": "PEGA-AQUI-EL-ID",
+      "type": "string"
+    },
+    {
+      "key": "id_aerolinea",
+      "value": "PEGA-AQUI-EL-ID-DE-AEROLINEA",
+      "type": "string"
+    },
+    {
+      "key": "id_aerolinea_otra",
+      "value": "OTRO-ID-DE-AEROLINEA",
+      "type": "string"
+    },
+    {
+      "key": "id_pasajero",
+      "value": "PEGA-AQUI-EL-ID-DE-PASAJERO",
+      "type": "string"
+    },
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "POST",
+      "item": [
+        {
+          "name": "1. Crear un vuelo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Vuelo Quito a Guayaquil\",\n  \"content\": \"Contenido del vuelo de prueba.\",\n  \"aerolineaId\": \"{{id_aerolinea}}\",\n  \"pasajeroId\": \"{{id_pasajero}}\",\n  \"published\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vuelos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vuelos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Mismo título otra vez — slug se autoincrementa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Vuelo Quito a Guayaquil\",\n  \"content\": \"Otro contenido distinto aqui.\",\n  \"aerolineaId\": \"{{id_aerolinea}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vuelos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vuelos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. Aerolínea inexistente (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Un titulo cualquiera\",\n  \"content\": \"Contenido suficientemente largo\",\n  \"aerolineaId\": \"00000000-0000-4000-8000-000000000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vuelos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vuelos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. aerolineaId que no es UUID (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Un titulo\",\n  \"content\": \"Contenido largo aqui\",\n  \"aerolineaId\": \"abc\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vuelos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vuelos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. Enviar un slug (400 forbidNonWhitelisted)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Un titulo\",\n  \"content\": \"Contenido largo aqui\",\n  \"aerolineaId\": \"{{id_aerolinea}}\",\n  \"slug\": \"lo-pongo-yo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vuelos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vuelos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6. Listar vuelos (con aerolínea y pasajero anidados)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vuelos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vuelos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7. Por slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vuelos/slug/vuelo-quito-a-guayaquil",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vuelos",
+                "slug",
+                "vuelo-quito-a-guayaquil"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8. Cambiar de aerolínea",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"aerolineaId\": \"{{id_aerolinea_otra}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vuelos/{{id_vuelo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vuelos",
+                "{{id_vuelo}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "9. Publicar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"published\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vuelos/{{id_vuelo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vuelos",
+                "{{id_vuelo}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "10. Intentar borrar la aerolínea del vuelo (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/aerolineas/{{id_aerolinea}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "aerolineas",
+                "{{id_aerolinea}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

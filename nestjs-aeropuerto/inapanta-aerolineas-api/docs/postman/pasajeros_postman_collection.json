@@ -1,0 +1,370 @@
+{
+  "info": {
+    "_postman_id": "c3d4e5f6-a7b8-9012-c345-6789abcdef01",
+    "name": "Pasajeros API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "id_pasajero",
+      "value": "PEGA-AQUI-EL-ID",
+      "type": "string"
+    },
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "pasajeros",
+      "item": [
+        {
+          "name": "1. Crear un pasajero",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ana\",\n  \"email\": \"ana@correo.com\",\n  \"password\": \"clave12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. Crear un administrador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"email\": \"admin@correo.com\",\n  \"password\": \"admin12345\",\n  \"role\": \"admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. Correo repetido (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"otra\",\n  \"email\": \"ana@correo.com\",\n  \"password\": \"clave12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. Pasajero repetido (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ana\",\n  \"email\": \"distinto@correo.com\",\n  \"password\": \"clave12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6. Correo inválido y contraseña corta (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"pepe\",\n  \"email\": \"no-es-un-correo\",\n  \"password\": \"123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7. Rol inválido (400 @IsIn)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"pepe\",\n  \"email\": \"pepe@correo.com\",\n  \"password\": \"clave12345\",\n  \"role\": \"superadmin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8. Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros"
+              ]
+            }
+          }
+        },
+        {
+          "name": "9. Uno por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros/{{id_pasajero}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros",
+                "{{id_pasajero}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "10. Cambiar el correo",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana.nueva@correo.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros/{{id_pasajero}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros",
+                "{{id_pasajero}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "11. Cambiar la contraseña",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"otraclave123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros/{{id_pasajero}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros",
+                "{{id_pasajero}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "12. Desactivar",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros/{{id_pasajero}}/desactivar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros",
+                "{{id_pasajero}}",
+                "desactivar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "13. id mal formado (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros",
+                "abc"
+              ]
+            }
+          }
+        },
+        {
+          "name": "14. UUID válido inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros/00000000-0000-4000-8000-000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros",
+                "00000000-0000-4000-8000-000000000000"
+              ]
+            }
+          }
+        },
+        {
+          "name": "15. Eliminar (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pasajeros/{{id_pasajero}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pasajeros",
+                "{{id_pasajero}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
