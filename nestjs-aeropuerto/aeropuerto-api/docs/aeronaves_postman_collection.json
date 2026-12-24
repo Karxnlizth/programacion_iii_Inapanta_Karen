@@ -1,0 +1,389 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4789-a012-3456789abcde",
+    "name": "Aeronaves API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "url_api",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "id_aeronave",
+      "value": "PEGA-AQUI-UN-ID",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Listar todos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/aeronaves",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves"]
+        }
+      }
+    },
+    {
+      "name": "2. Crear uno nuevo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matricula\": \"HC-CWA\",\n  \"fabricante\": \"Boeing\",\n  \"modelo\": \"787-8\",\n  \"anio\": 2023,\n  \"color\": \"Azul\",\n  \"precio\": 32500.50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_api}}/aeronaves",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves"]
+        }
+      }
+    },
+    {
+      "name": "3. Matricula repetida (409 Conflict)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matricula\": \"HC-CGA\",\n  \"fabricante\": \"Airbus\",\n  \"modelo\": \"A319\",\n  \"anio\": 2021,\n  \"color\": \"Negro\",\n  \"precio\": 15000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_api}}/aeronaves",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves"]
+        }
+      }
+    },
+    {
+      "name": "4. Matricula con formato inválido (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matricula\": \"12-ABCD\",\n  \"fabricante\": \"Airbus\",\n  \"modelo\": \"A319\",\n  \"anio\": 2021,\n  \"color\": \"Negro\",\n  \"precio\": 15000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_api}}/aeronaves",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves"]
+        }
+      }
+    },
+    {
+      "name": "5. Campo no declarado (400 forbidNonWhitelisted)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matricula\": \"HC-CXY\",\n  \"fabricante\": \"ATR\",\n  \"modelo\": \"ATR 72\",\n  \"anio\": 2021,\n  \"color\": \"Blanco\",\n  \"precio\": 29000,\n  \"descuentoSecreto\": 9999\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_api}}/aeronaves",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves"]
+        }
+      }
+    },
+    {
+      "name": "6. Varios errores a la vez (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matricula\": \"nope\",\n  \"fabricante\": \"X\",\n  \"modelo\": \"\",\n  \"anio\": 1800,\n  \"color\": \"ab\",\n  \"precio\": -5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_api}}/aeronaves",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves"]
+        }
+      }
+    },
+    {
+      "name": "7. Filtrar por fabricante",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/aeronaves?fabricante=Airbus",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves"],
+          "query": [
+            {
+              "key": "fabricante",
+              "value": "Airbus"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Rango de años + disponibles + ordenar",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/aeronaves?anioMin=2019&anioMax=2023&disponible=true&ordenarPor=precio&orden=DESC",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves"],
+          "query": [
+            {
+              "key": "anioMin",
+              "value": "2019"
+            },
+            {
+              "key": "anioMax",
+              "value": "2023"
+            },
+            {
+              "key": "disponible",
+              "value": "true"
+            },
+            {
+              "key": "ordenarPor",
+              "value": "precio"
+            },
+            {
+              "key": "orden",
+              "value": "DESC"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Búsqueda libre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/aeronaves?buscar=e19",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves"],
+          "query": [
+            {
+              "key": "buscar",
+              "value": "e19"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. ordenarPor inválido (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/aeronaves?ordenarPor=color",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves"],
+          "query": [
+            {
+              "key": "ordenarPor",
+              "value": "color"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Resumen agregado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/aeronaves/resumen",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves", "resumen"]
+        }
+      }
+    },
+    {
+      "name": "12. Buscar por matricula",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/aeronaves/matricula/hccga",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves", "matricula", "hccga"]
+        }
+      }
+    },
+    {
+      "name": "13. PATCH actualizar precio y disponibilidad",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"precio\": 17900,\n  \"disponible\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_api}}/aeronaves/{{id_aeronave}}",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves", "{{id_aeronave}}"]
+        }
+      }
+    },
+    {
+      "name": "14. PUT con objeto completo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matricula\": \"HC-CGA\",\n  \"fabricante\": \"Airbus\",\n  \"modelo\": \"A320neo\",\n  \"anio\": 2021,\n  \"color\": \"Plata\",\n  \"precio\": 21000,\n  \"disponible\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_api}}/aeronaves/{{id_aeronave}}",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves", "{{id_aeronave}}"]
+        }
+      }
+    },
+    {
+      "name": "15. PUT incompleto (400)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"precio\": 21000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_api}}/aeronaves/{{id_aeronave}}",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves", "{{id_aeronave}}"]
+        }
+      }
+    },
+    {
+      "name": "16. ID que no es UUID (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/aeronaves/abc",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves", "abc"]
+        }
+      }
+    },
+    {
+      "name": "17. UUID válido inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/aeronaves/00000000-0000-4000-8000-000000000000",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves", "00000000-0000-4000-8000-000000000000"]
+        }
+      }
+    },
+    {
+      "name": "18. Eliminar (204 sin cuerpo)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{url_api}}/aeronaves/{{id_aeronave}}",
+          "host": ["{{url_api}}"],
+          "path": ["aeronaves", "{{id_aeronave}}"]
+        }
+      }
+    }
+  ]
+}
